@@ -4,7 +4,23 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 현재 상태
 
-아직 구현 코드가 없는 설계 단계의 저장소이다. 빌드/린트/테스트 명령은 아직 없다. 진행 중인 작업은 `todo.md`에 있다 (현재: `design` 검토 후 세부 사항 작성 → 이후 상태 구현, 드래그 브라우저 확장 구현).
+첫 프로토타입(드래그 브라우저 확장 → 원본 기록 → 퀴즈 페이지)이 `extension/`에 있다. 구현 선택과 그 이유는 `design/low-level/prototype.md`에 있다. 진행 중인 작업과 나중으로 미룬 기능은 `todo.md`에 있다.
+
+## 명령어
+
+모두 `extension/`에서 실행한다. Node.js는 WSL 안의 nvm으로 설치되어 있으며, 셸에 nvm이 로드되지 않았다면 먼저 `export NVM_DIR="$HOME/.nvm"; . "$NVM_DIR/nvm.sh"`를 실행한다 (PATH에 잡히는 Windows 쪽 `npm`을 쓰지 않도록).
+
+- `npm install`: 의존성 설치
+- `npm run build`: `dist/`로 빌드 (`npm run watch`: 변경 시 다시 빌드)
+- `npm test`: 단위 테스트 (`node --test test/`). 한 파일만: `node --test test/quiz-logic.test.js`, 한 테스트만: `node --test --test-name-pattern="<이름 일부>" test/`
+- 크롬에서 확인: `chrome://extensions` → 개발자 모드 → "압축해제된 확장 프로그램 로드" → `extension/dist/`. 다시 빌드한 뒤에는 확장 카드에서 새로고침한다.
+
+## 코드 구조 (`extension/`)
+
+- `src/background.js`: 서비스 워커. 우클릭 메뉴/단축키로 표현을 저장하고, 아이콘을 누르면 퀴즈 페이지를 연다. 여기서는 LLM을 부르지 않는다 (저장은 즉시 끝나야 함).
+- `src/quiz.js`, `src/options.js`: 확장 페이지의 스크립트. 마크업과 `manifest.json`, CSS는 `static/`에 있고 빌드 때 `dist/`로 복사된다.
+- `src/lib/db.js`: 원본 기록 (IndexedDB, 추가만 함). `src/lib/events.js`: 기록 이벤트 형식 (`capture`, `quiz_result`). `src/lib/settings.js`: 설정 (`chrome.storage.local`). `src/lib/quiz-logic.js`: 출제/로컬 채점. `src/lib/llm.js`: 퀴즈 생성과 서술형 채점 (Anthropic SDK, 브라우저에서 직접 호출).
+- 단위 테스트는 순수 모듈(`events.js`, `quiz-logic.js`)만 대상이다. 다른 모듈은 브라우저 API에 의존한다.
 
 ## 프로젝트 개요
 

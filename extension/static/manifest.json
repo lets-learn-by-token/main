@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Lets Learn",
+  "version": "0.1.0",
+  "description": "드래그한 표현을 저장하고, 저장된 표현으로 퀴즈를 냅니다.",
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": ["contextMenus", "storage", "unlimitedStorage", "scripting", "activeTab"],
+  "host_permissions": ["https://api.anthropic.com/*"],
+  "action": {
+    "default_title": "Lets Learn: 퀴즈 풀기"
+  },
+  "options_page": "options.html",
+  "commands": {
+    "save-selection": {
+      "suggested_key": { "default": "Alt+Shift+S" },
+      "description": "선택한 표현 저장"
+    }
+  }
+}

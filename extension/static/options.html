@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lets Learn 설정</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="top">
+        <span class="brand">Lets Learn</span>
+        <span class="kind">설정</span>
+        <a class="settings-link" href="quiz.html">퀴즈로</a>
+      </header>
+
+      <form id="settings" class="card settings">
+        <label>
+          <span>Anthropic API 키</span>
+          <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-..." />
+          <small class="muted">이 브라우저 안에만 저장되며, 퀴즈를 만들 때 Anthropic API 로만 보내집니다.</small>
+        </label>
+
+        <label>
+          <span>모델</span>
+          <select id="model"></select>
+        </label>
+
+        <label>
+          <span>모국어 (퀴즈 설명에 쓰이는 언어)</span>
+          <input id="nativeLanguage" type="text" />
+        </label>
+
+        <label class="check">
+          <input id="collectContext" type="checkbox" />
+          <span>
+            저장할 때 문맥도 함께 저장 (동의)
+            <small class="muted">
+              켜면 표현을 저장하는 순간에 페이지 제목, 주소, 선택한 부분의 주변 문장, 영상의 재생 시점도 함께 저장합니다.
+              문맥이 있으면 퀴즈가 더 정확해집니다. 어느 쪽이든 저장은 직접 저장할 때만 일어납니다.
+            </small>
+          </span>
+        </label>
+
+        <p id="saved" class="muted" aria-live="polite"></p>
+      </form>
+
+      <section class="card">
+        <p>저장한 표현 <strong id="captureCount">-</strong>개 · 푼 퀴즈 <strong id="quizCount">-</strong>개</p>
+        <p class="muted">
+          저장 방법: 텍스트를 드래그한 뒤 우클릭 → "저장", 또는 단축키 <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>.
+          툴바의 확장 아이콘을 누르면 퀴즈 페이지가 열립니다.
+        </p>
+      </section>
+    </main>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

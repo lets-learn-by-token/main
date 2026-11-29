@@ -1,0 +1,19 @@
+{
+  "name": "lets-learn-extension",
+  "version": "0.1.0",
+  "private": true,
+  "description": "드래그한 표현을 저장하고, 저장된 표현으로 퀴즈를 내는 브라우저 확장 (프로토타입)",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

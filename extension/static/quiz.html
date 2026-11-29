@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lets Learn 퀴즈</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="top">
+        <span class="brand">Lets Learn</span>
+        <span id="kind" class="kind"></span>
+        <a class="settings-link" href="options.html" target="_blank">설정</a>
+      </header>
+
+      <section id="status" class="card status">
+        <p id="status-text">퀴즈를 만드는 중…</p>
+        <button id="retry" type="button" hidden>다시 시도</button>
+      </section>
+
+      <section id="card" class="card" hidden>
+        <p id="instruction" class="instruction"></p>
+        <p id="prompt" class="prompt"></p>
+        <p id="hint" class="hint" hidden></p>
+
+        <div id="choices" class="choices" hidden></div>
+
+        <form id="answer-form" class="answer-form" hidden>
+          <input id="answer-input" type="text" autocomplete="off" spellcheck="false" hidden />
+          <textarea id="answer-text" rows="3" spellcheck="false" hidden></textarea>
+          <div class="row">
+            <button id="submit" type="submit">확인</button>
+            <span class="muted">비워 두고 확인하면 "모르겠어요"로 넘어갑니다</span>
+          </div>
+        </form>
+
+        <div id="result" class="result" hidden>
+          <p id="verdict" class="verdict"></p>
+          <p id="your-answer" class="muted" hidden></p>
+          <p id="correct-answer"></p>
+          <p id="feedback" hidden></p>
+          <p id="explanation" class="explanation"></p>
+          <p id="source" class="muted" hidden></p>
+          <button id="next" type="button">다음 <span class="muted">(Enter)</span></button>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="quiz.js"></script>
+  </body>
+</html>
